@@ -22,4 +22,8 @@ class Settings:
     TABLE_WAIT_TIMEOUT_MS: int = int(os.getenv("TABLE_WAIT_TIMEOUT_MS", "15000"))
     DATE_SELECTOR: str = os.getenv("DATE_SELECTOR", "td.table-item__date")
     LOGIN_TABLE_TIMEOUT_MS: int = int(os.getenv("LOGIN_TABLE_TIMEOUT_MS", "20000"))
+    MODAL_SELECTOR: str = os.getenv("MODAL_SELECTOR", "#modal-reservation")
+    CHECKBOX_IFRAME_SELECTOR: str = os.getenv("CHECKBOX_IFRAME_SELECTOR", 'iframe[title="SmartCaptcha checkbox"]')
+    CHECKBOX_BUTTON_SELECTOR: str = os.getenv("CHECKBOX_BUTTON_SELECTOR", "#js-button")
+    CHALLENGE_IMG_SELECTOR: str = os.getenv("CHALLENGE_IMG_SELECTOR", "div.AdvancedCaptcha-View img")
 settings = Settings()

@@ -35,19 +35,29 @@ async def booking_loop(page: Page) -> bool:
             logger.info("booking_loop: target reached at reload #%d (count=%d)", i, n)
             ok = await click_reservation(page, initial_count)
             logger.info("booking_loop: click result=%s", ok)
-
-            #временное решение для сохранения полного html
             
+            #скрншот для контроля
+            await page.screenshot(path="after_reservation_click.png", full_page=True)
+            #временное решение для сохранения полного html
             html = await page.content()
             with open("account_page.html", "w", encoding="utf-8") as f:
                 f.write(html)
-
             # удаляем
+            
             return ok
         if n > target:
             logger.warning("booking_loop: count=%d > target=%d, clicking last row", n, target)
             ok = await click_reservation(page, n - 1)
             logger.info("booking_loop: click result=%s", ok)
+            
+            #скриншот для контроля
+            await page.screenshot(path="after_reservation_click.png", full_page=True)
+            #временное решение для сохранения полного html
+            html = await page.content()
+            with open("account_page.html", "w", encoding="utf-8") as f:
+                f.write(html)
+            # удаляем
+            
             return ok
         jitter_sleep()
 
