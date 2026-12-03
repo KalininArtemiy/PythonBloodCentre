@@ -20,10 +20,6 @@ async def click_checkbox(page: Page, timeout_ms: int = 20000) -> bool:
         btn = frame.locator(settings.CHECKBOX_BUTTON_SELECTOR)
         await btn.wait_for(state='visible', timeout = timeout_ms)
         await btn.click()
-        
-        # скриншот
-        await page.screenshot(path="after_checkbox_click.png", full_page=True)
-        
         logger.info("captcha: checkbox clicked")
         return True
     except Exception as e:
@@ -31,31 +27,21 @@ async def click_checkbox(page: Page, timeout_ms: int = 20000) -> bool:
         return False
     
     
-async def get_challenge_image_src(page: Page, timeout_ms: int = 15000) -> str | None:
-    frame = page.frame_locator(settings.CHECKBOX_IFRAME_SELECTOR)
+async def get_challenge_image(page: Page, timeout_ms: int = 15000) -> bool:
+    frame = page.frame_locator(settings.CHALLENGE_IFRAME_SELECTOR)
     try:
         img = frame.locator(settings.CHALLENGE_IMG_SELECTOR)
-        await img.wait_for(state = 'visible', timeout = timeout_ms)
-        src = await img.get_attribute("src")
-        logger.info("captcha: challange image src=%s", src)
-        if src:
-            resp = await page.request.get(src)
-            if resp.ok:
-                body = await resp.body()
-                with open("captcha_image.jpeg", "wb") as f:
-                    f.write(body)
-                logger.info("captcha: image saved, %d bytes", len(body))
-            else:
-                logger.error("captcha: image download failed status=%d", resp.status)
-        return src
+        await img.wait_for(state="visible", timeout=timeout_ms)
+        await img.screenshot(path="captcha_image.png")
+        logger.info("captcha: screenshot saved (captcha_image.png)")
+        return True
     except Exception as e:
-        logger.error('challenge image not found: %s', e)
-        return None
-
-async def handle_captcha(page: Page)->str|None:
+        logger.error("captcha: challenge image not found: %s", e)
+        return False
+    
+async def handle_captcha(page: Page) -> bool:
     if not await wait_modal(page):
-        return None
+        return False
     if not await click_checkbox(page):
-        return None
-    src = await get_challenge_image_src(page)
-    return src
+        return False
+    return await get_challenge_image(page)

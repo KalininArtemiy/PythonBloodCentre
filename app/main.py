@@ -6,6 +6,7 @@ from app.config import settings
 from app.logger import setup_logger
 from app.services.auth_service import AuthService
 from app.services.booking_service import booking_loop
+from app.services.table_service import click_reservation
 from app.services.time_service import sleep_until_msk, now_msk
 from app.services.captcha_service import handle_captcha
 
@@ -41,8 +42,8 @@ async def main() -> None:
             result = await booking_loop(page)
             logger.info("main: booking_loop finished result=%s", result)
             if result:
-               src = await handle_captcha(page)
-               logger.info("main: captcha image src=%s", src) 
+               captcha_ok = await handle_captcha(page)
+               logger.info("main: captcha handled=%s", captcha_ok)
         finally:
             session_lifetime = time.perf_counter() - t_session_start if 't_session_start' in locals() else 0
             total_lifetime = time.perf_counter() - t_total_start

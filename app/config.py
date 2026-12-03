@@ -25,5 +25,6 @@ class Settings:
     MODAL_SELECTOR: str = os.getenv("MODAL_SELECTOR", "#modal-reservation")
     CHECKBOX_IFRAME_SELECTOR: str = os.getenv("CHECKBOX_IFRAME_SELECTOR", 'iframe[title="SmartCaptcha checkbox"]')
     CHECKBOX_BUTTON_SELECTOR: str = os.getenv("CHECKBOX_BUTTON_SELECTOR", "#js-button")
+    CHALLENGE_IFRAME_SELECTOR: str = os.getenv("CHALLENGE_IFRAME_SELECTOR", 'iframe[title="SmartCaptcha advanced"]')
     CHALLENGE_IMG_SELECTOR: str = os.getenv("CHALLENGE_IMG_SELECTOR", "div.AdvancedCaptcha-View img")
 settings = Settings()
